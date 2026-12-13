@@ -1,0 +1,15 @@
+# Dati locali e file temporanei
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Evita di pubblicare export grezzi o credenziali
+*.evtx
+*.csv
+*.json
+.env
+secrets/
+
+# Mantieni in Git le cartelle prova
+!evidence/**/.gitkeep

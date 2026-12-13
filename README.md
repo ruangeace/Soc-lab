@@ -1,0 +1,27 @@
+# Windows SOC L1 Lab — Splunk
+
+Laboratorio personale per esercitarmi nel triage di eventi Windows con Splunk. Gli host, gli account e i ticket descritti appartengono a un ambiente di test.
+
+## Obiettivo
+
+Rilevare modifiche ai gruppi locali e creazioni di attività pianificate, verificare gli eventi nei log Windows e decidere se chiudere il caso o richiedere un approfondimento.
+
+## Struttura
+
+- `cases/`: sintesi dei casi e decisione di triage.
+- `splunk/queries/`: ricerche SPL usate nel laboratorio.
+- `tickets/`: ticket simulati e modello di escalation.
+- `evidence/`: schermate Splunk o Windows, da ripulire e annotare prima della pubblicazione.
+
+## Casi
+
+- **Caso A:** test autorizzato di aggiunta a `Administrators`; Security 4732 e verifica dell’avviso.
+- **Caso B:** correlazione tra accesso, modifica ai privilegi e attività pianificata; escalation simulata a Tier 2.
+- **Caso C:** login di `soc-lab-member` e controllo degli eventi 4732/4698 successivi. L’account era stato aggiunto in precedenza a `Administrators`, quindi il test non rappresenta un account sicuramente non privilegiato.
+- **Caso D:** creazione autorizzata di un’attività pianificata; Security 4698 e Task Scheduler 200/201.
+
+## Nota sul laboratorio
+
+I ticket LAB-CHG-A e LAB-CHG-D sono simulazioni documentate nel portfolio, non richieste provenienti da un sistema aziendale. L’escalation del Caso B è un esempio scritto per il Tier 2 e non è stata inviata a un sistema reale.
+
+Le schermate verranno aggiunte dopo aver oscurato dati non necessari e aver evidenziato i campi rilevanti. Ogni immagine deve avere una didascalia che spiega cosa dimostra.
