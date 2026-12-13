@@ -1,9 +1,29 @@
 # Caso B — Modifica dei privilegi e attività pianificata
 
-**Obiettivo:** ricostruire la sequenza e preparare un’escalation simulata.
+## Obiettivo
 
-**Sequenza:** il 3 dicembre 2026, su `WIN-50KTQU2DAV7`, Security 4624 (record 2978), 4732 (record 3006) e 4698 (record 3023) condividono il Logon ID `0x126fa1`. Task Scheduler 200 e Sysmon 1 documentano l’esecuzione della task e del comando osservato.
+Ricostruire gli eventi collegati alla modifica dei privilegi e alla creazione di un’attività pianificata, quindi preparare un’escalation simulata da L1 a Tier 2.
 
-**Esito:** escalation simulata da L1 a Tier 2 perché nei registri di test consultati non è stata trovata una change corrispondente. L’assenza di una corrispondenza nel registro consultato non prova da sola un intento malevolo.
+## Attività osservata
 
-**Evidenze:** aggiungere schermate leggibili in `../evidence/caso-b/`.
+Il 3 dicembre 2026, sul server `WIN-50KTQU2DAV7`, Security registra tre eventi associati allo stesso Logon ID `0x126fa1`:
+
+| Ora CET | Evento | Record | Dettaglio |
+| --- | --- | ---: | --- |
+| 22:53:12.926 | 4624 | 2978 | Accesso interattivo di `Administrator`. |
+| 23:01:57 | 4732 | 3006 | Aggiunta al gruppo locale `Administrators` dell’account il cui SID completo è stato verificato come `soc-lab-member`. |
+| 23:20:46 | 4698 | 3023 | Creazione dell’attività `\\SOC-lab-report-B2`. |
+
+Task Scheduler 200 (record 685) e Sysmon 1 (record 11614) mostrano l’avvio di `cmd.exe` e il comando che scrive `task-proof-B2.txt`. Il ProcessGuid riportato in Sysmon è `{f4403293-eb87-6b11-8702-000000001000}`.
+
+Il Logon ID collega gli eventi 4624, 4732 e 4698 alla stessa sessione. Gli EventRecordID sono diversi perché identificano eventi distinti; non sono l’elemento usato per correlare la sessione.
+
+## Valutazione L1
+
+Nel registro delle change di prova consultato non è stata trovata una richiesta corrispondente a host, operatore e azioni osservate. Questo non prova da solo un intento malevolo, ma l’aggiunta di privilegi seguita dalla creazione e dall’esecuzione di una task richiede una verifica.
+
+**Esito:** escalation simulata a Tier 2 per confermare l’autorizzazione, controllare l’appartenenza attuale di `soc-lab-member` e verificare eventuali accessi o attività successivi. Non ho verificato se l’account sia stato usato dopo l’aggiunta né se la stessa task sia presente su altri host.
+
+**Nota:** l’escalation è un esempio per il portfolio e non è stata inviata a un sistema reale. Il ticket completo è in [`tickets/escalation-caso-b.md`](../tickets/escalation-caso-b.md).
+
+**Evidenze:** schermate da aggiungere in `../evidence/caso-b/`.
