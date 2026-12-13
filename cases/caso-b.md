@@ -26,4 +26,3 @@ Nel registro delle change di prova consultato non è stata trovata una richiesta
 
 **Nota:** l’escalation è un esempio per il portfolio e non è stata inviata a un sistema reale. Il ticket completo è in [`tickets/escalation-caso-b.md`](../tickets/escalation-caso-b.md).
 
-**Evidenze:** schermate da aggiungere in `../evidence/caso-b/`.

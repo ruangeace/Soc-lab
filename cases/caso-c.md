@@ -8,4 +8,3 @@
 
 **Esito:** nelle ricerche Splunk del periodo esaminato non sono stati trovati eventi 4732 o 4698 successivi al login. Questo documenta i risultati della finestra controllata, non dimostra l’assenza di ogni altra attività.
 
-**Evidenze:** aggiungere schermate leggibili in `../evidence/caso-c/`.

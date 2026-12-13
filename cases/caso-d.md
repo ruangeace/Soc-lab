@@ -6,4 +6,3 @@
 
 **Esito:** Benign Positive, senza escalation. La schermata “Visualizza risultati” dell’avviso 4698 mostra il record 3385. L’intervallo 23:11:41–23:12:09 descrive gli orari dei log, non una finestra di autorizzazione.
 
-**Evidenze:** aggiungere schermate leggibili in `../evidence/caso-d/`.

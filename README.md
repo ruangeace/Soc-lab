@@ -11,7 +11,6 @@ Rilevare modifiche ai gruppi locali e creazioni di attività pianificate, verifi
 - `cases/`: sintesi dei casi e decisione di triage.
 - `splunk/queries/`: ricerche SPL usate nel laboratorio.
 - `tickets/`: ticket simulati e modello di escalation.
-- `evidence/`: schermate Splunk o Windows, da ripulire e annotare prima della pubblicazione.
 
 ## Casi
 
@@ -24,4 +23,3 @@ Rilevare modifiche ai gruppi locali e creazioni di attività pianificate, verifi
 
 I ticket LAB-CHG-A e LAB-CHG-D sono simulazioni documentate nel portfolio, non richieste provenienti da un sistema aziendale. L’escalation del Caso B è un esempio scritto per il Tier 2 e non è stata inviata a un sistema reale.
 
-Le schermate verranno aggiunte dopo aver oscurato dati non necessari e aver evidenziato i campi rilevanti. Ogni immagine deve avere una didascalia che spiega cosa dimostra.

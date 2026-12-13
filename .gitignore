@@ -11,5 +11,3 @@ Thumbs.db
 .env
 secrets/
 
-# Mantieni in Git le cartelle prova
-!evidence/**/.gitkeep

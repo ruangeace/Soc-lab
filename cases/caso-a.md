@@ -8,4 +8,3 @@
 
 **Esito:** Benign Positive. La schermata “Visualizza risultati” dell’avviso 4732 mostra il record 3456.
 
-**Evidenze:** aggiungere schermate leggibili in `../evidence/caso-a/`.
