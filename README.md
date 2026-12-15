@@ -24,6 +24,9 @@ La [verifica tecnica del 9 dicembre](cases/verifica-tecnica-9-dicembre.md) racco
 
 Le schermate iniziali degli avvisi sono raccolte in [evidence/README.md](evidence/README.md); le altre sono inserite nelle pagine dei rispettivi casi.
 
+## Avvisi pianificati
+in Splunk ho configurato un avviso per Security 4732, relativo alle aggiunte ai gruppi locali, e uno per Security 4698, relativo alla creazione di attività pianificate. Al momento del test erano pianificati ogni cinque minuti con una finestra di ricerca di sette giorni. Per questo gli orari di esecuzione degli avvisi possono essere successivi agli eventi riportati nei risultati. Ridurre la finestra e gestire i duplicati sono possibili miglioramenti.
+
 ## Nota sul laboratorio
 
 I ticket LAB-CHG-A e LAB-CHG-D sono simulazioni documentate nel portfolio, non richieste provenienti da un sistema aziendale. L’escalation del Caso B è un esempio scritto per il Tier 2 e non è stata inviata a un sistema reale.
