@@ -27,6 +27,9 @@ Le schermate iniziali degli avvisi sono raccolte in [evidence/README.md](evidenc
 ## Avvisi pianificati
 in Splunk ho configurato un avviso per Security 4732, relativo alle aggiunte ai gruppi locali, e uno per Security 4698, relativo alla creazione di attività pianificate. Al momento del test erano pianificati ogni cinque minuti con una finestra di ricerca di sette giorni. Per questo gli orari di esecuzione degli avvisi possono essere successivi agli eventi riportati nei risultati. Ridurre la finestra e gestire i duplicati sono possibili miglioramenti.
 
+## Architettura del laboratorio
+Il laboratorio usa due macchine: un Windows Server, host WIN-50KTQU2DAV7, che genera gli eventi, e un Ubuntu Server che ospita Splunk Enterprise e li riceve per l’analisi. In Splunk, gli eventi Security e Task Scheduler sono nell’indice soc_windows; gli eventi Sysmon sono nell’indice main. Le ricerche SPL e i casi documentati mostrano come ho correlato queste fonti durante il triage.
+
 ## Nota sul laboratorio
 
 I ticket LAB-CHG-A e LAB-CHG-D sono simulazioni documentate nel portfolio, non richieste provenienti da un sistema aziendale. L’escalation del Caso B è un esempio scritto per il Tier 2 e non è stata inviata a un sistema reale.
