@@ -9,6 +9,7 @@ Rilevare modifiche ai gruppi locali e creazioni di attività pianificate, verifi
 ## Struttura
 
 - `cases/`: sintesi dei casi e decisione di triage.
+- `evidence/`: schermate Splunk raccolte durante il laboratorio, organizzate per caso.
 - `splunk/queries/`: ricerche SPL usate nel laboratorio.
 - `tickets/`: ticket simulati e modello di escalation.
 
@@ -18,6 +19,10 @@ Rilevare modifiche ai gruppi locali e creazioni di attività pianificate, verifi
 - **Caso B:** correlazione tra accesso, modifica ai privilegi e attività pianificata; escalation simulata a Tier 2.
 - **Caso C:** login di `soc-lab-member` e controllo degli eventi 4732/4698 successivi. L’account era stato aggiunto in precedenza a `Administrators`, quindi il test non rappresenta un account sicuramente non privilegiato.
 - **Caso D:** creazione autorizzata di un’attività pianificata; Security 4698 e Task Scheduler 200/201.
+
+La [verifica tecnica del 9 dicembre](cases/verifica-tecnica-9-dicembre.md) raccoglie una seconda sequenza di test, con controlli incrociati tra Security, Task Scheduler e Sysmon.
+
+Le schermate iniziali degli avvisi sono raccolte in [evidence/README.md](evidence/README.md); le altre sono inserite nelle pagine dei rispettivi casi.
 
 ## Nota sul laboratorio
 

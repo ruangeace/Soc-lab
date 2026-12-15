@@ -8,3 +8,17 @@
 
 **Esito:** nelle ricerche Splunk del periodo esaminato non sono stati trovati eventi 4732 o 4698 successivi al login. Questo documenta i risultati della finestra controllata, non dimostra l’assenza di ogni altra attività.
 
+## Evidenze
+
+![Ricerca dell’accesso Security 4624 di soc-lab-member](../evidence/caso-c/01-security-4624-login.png)
+
+La riga selezionata mostra il login interattivo e il record 3265.
+
+![Risultati della ricerca Security 4698](../evidence/caso-c/02-security-4698-results.png)
+
+La schermata documenta i risultati della ricerca sulle creazioni di task; per il caso conta l’intervallo successivo al login.
+
+![Risultati della ricerca Security 4732](../evidence/caso-c/03-security-4732-results.png)
+
+La schermata documenta il controllo degli eventi di aggiunta a gruppi locali nell’intervallo esaminato.
+

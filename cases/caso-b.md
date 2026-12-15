@@ -26,3 +26,21 @@ Nel registro delle change di prova consultato non è stata trovata una richiesta
 
 **Nota:** l’escalation è un esempio per il portfolio e non è stata inviata a un sistema reale. Il ticket completo è in [`tickets/escalation-caso-b.md`](../tickets/escalation-caso-b.md).
 
+## Evidenze
+
+![Correlazione degli eventi 4624, 4732 e 4698 tramite Logon ID](../evidence/caso-b/01-logon-id-correlation.png)
+
+La tabella mostra il Logon ID `0x126fa1` nell’accesso e nei due eventi successivi; gli EventRecordID restano distinti.
+
+![Dettaglio Security 4732, record 3006](../evidence/caso-b/02-security-4732-record-3006.png)
+
+Il log registra l’aggiunta al gruppo `Administrators` e riporta il Logon ID della sessione.
+
+![Task Scheduler 200, record 685](../evidence/caso-b/03-task-scheduler-200-record-685.png)
+
+L’evento documenta l’avvio dell’azione della task `SOC-lab-report-B2`.
+
+![Sysmon 1, record 11614](../evidence/caso-b/04-sysmon-record-11614.png)
+
+Sysmon mostra `cmd.exe`, la riga di comando che scrive `task-proof-B2.txt` e il ProcessGuid correlato.
+
