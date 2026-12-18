@@ -36,7 +36,7 @@ La [verifica tecnica del 9 dicembre](cases/verifica-tecnica-9-dicembre.md) racco
 
 ## Ricerche SPL
 
-Nel repository ho documentato ricerche per Security 4732, Security 4698, correlazione tramite Logon ID e Task Scheduler 200/201. Le prove Sysmon 1 sono riportate nei casi in cui ho correlato la creazione di processo con l’attività pianificata.
+Nel repository ho documentato ricerche per Security 4732, Security 4698, correlazione tramite Logon ID, Task Scheduler 200/201 e Sysmon EventCode 1 per la creazione di processo. Ho usato i campi ProcessGuid, Image e CommandLine per verificare l’esecuzione di cmd.exe nei test.
 
 ## Limiti del laboratorio
 
