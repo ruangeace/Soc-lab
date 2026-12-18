@@ -9,4 +9,4 @@ index=main source="WinEventLog:Microsoft-Windows-Sysmon/Operational" host="WIN-5
 | sort - _time
 ```
 
-Nel controllo tecnico del 9 dicembre, il record 13205 delle 15:20:11.175 CET mostra `cmd.exe` con il comando che scrive `C:\\SOC-Lab\\task-proof-B3.txt`. Il ProcessGuid riportato è `{f4403293-639b-6b19-fc02-000000001100}`. Il controllo incrociato con Task Scheduler è documentato in [Verifica tecnica del 9 dicembre](../../cases/verifica-tecnica-9-dicembre.md).
+Nel controllo tecnico del 9 dicembre, il record 13205 delle 15:20:11.175 CET mostra `cmd.exe` con il comando che scrive `C:\SOC-Lab\task-proof-B3.txt`. Il ProcessGuid riportato è `{f4403293-639b-6b19-fc02-000000001100}`. Il controllo incrociato con Task Scheduler è documentato in [Verifica tecnica del 9 dicembre](../../cases/verifica-tecnica-9-dicembre.md).
