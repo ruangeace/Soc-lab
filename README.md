@@ -1,36 +1,43 @@
 # Windows SOC L1 Lab — Splunk
 
-Laboratorio personale per esercitarmi nel triage di eventi Windows con Splunk. Gli host, gli account e i ticket descritti appartengono a un ambiente di test.
+Laboratorio personale in cui ho esercitato il triage di eventi Windows con Splunk Enterprise. Ho usato un Windows Server e un Ubuntu Server in una rete di test; gli account, i ticket e le attività descritte sono simulati.
 
 ## Obiettivo
 
-Rilevare modifiche ai gruppi locali e creazioni di attività pianificate, verificare gli eventi nei log Windows e decidere se chiudere il caso o richiedere un approfondimento.
+Ho monitorato l’aggiunta di account ai gruppi locali e la creazione di attività pianificate. Per ogni caso ho cercato l’evento in Splunk, verificato i dettagli nel log, correlato le fonti disponibili e documentato la valutazione o l’eventuale escalation.
 
-## Struttura
+## Architettura e raccolta dei log
 
-- `cases/`: sintesi dei casi e decisione di triage.
-- `evidence/`: schermate Splunk raccolte durante il laboratorio, organizzate per caso.
-- `splunk/queries/`: ricerche SPL usate nel laboratorio.
-- `tickets/`: ticket simulati e modello di escalation.
+Il Windows Server `WIN-50KTQU2DAV7` genera i log. Ho verificato che il servizio Splunk Universal Forwarder fosse in esecuzione e configurato per inviare i dati sulla porta 9997. Sul server Ubuntu, dove gira Splunk Enterprise, ho verificato che `splunkd` fosse in ascolto sulla stessa porta. Le ricerche in Splunk confermano che i log arrivano dal Windows Server.
+
+Nella ricerca di copertura degli ultimi 30 giorni ho trovato questi dati:
+
+| Indice | Sorgente | Eventi trovati |
+| --- | --- | ---: |
+| `main` | Sysmon Operational | 10.060 |
+| `main` | Windows Security | 491 |
+| `soc_windows` | Task Scheduler Operational | 2.062 |
+| `soc_windows` | Windows Security | 920 |
+
+La ricerca ha estratto gli ID evento e gli ID record da tutti e quattro i gruppi. Gli eventi Security in `main` usano il sourcetype `WinEventLog:Security`; quelli in `soc_windows` usano `XmlWinEventLog:Security`. Ho confrontato sorgente, Event ID e ID record tra i due indici: nella finestra cercata non ho trovato record corrispondenti in entrambi. I conteggi sono una fotografia della ricerca e possono cambiare con l’arrivo di nuovi eventi.
+
+## Avvisi pianificati
+
+Ho configurato due avvisi pianificati: uno per Security 4732, relativo alle aggiunte ai gruppi locali, e uno per Security 4698, relativo alla creazione di attività pianificate. Al momento del test erano eseguiti ogni cinque minuti con una finestra di ricerca di sette giorni. Per questo gli orari di esecuzione degli avvisi possono essere successivi agli eventi riportati nei risultati. Ridurre la finestra e gestire i duplicati sono miglioramenti da valutare.
 
 ## Casi
 
-- **Caso A:** test autorizzato di aggiunta a `Administrators`; Security 4732 e verifica dell’avviso.
+- **Caso A:** test autorizzato in laboratorio per l’aggiunta di `soc-lab-member` a `Administrators`; Security 4732 e verifica dell’avviso.
 - **Caso B:** correlazione tra accesso, modifica ai privilegi e attività pianificata; escalation simulata a Tier 2.
-- **Caso C:** login di `soc-lab-member` e controllo degli eventi 4732/4698 successivi. L’account era stato aggiunto in precedenza a `Administrators`, quindi il test non rappresenta un account sicuramente non privilegiato.
-- **Caso D:** creazione autorizzata di un’attività pianificata; Security 4698 e Task Scheduler 200/201.
+- **Caso C:** login di `soc-lab-member` e controllo degli eventi 4732/4698 successivi. L’account era stato aggiunto in precedenza a `Administrators`, quindi non ho trattato il login come sicuramente non privilegiato.
+- **Caso D:** test autorizzato in laboratorio per la creazione di un’attività pianificata; Security 4698 e Task Scheduler 200/201.
 
-La [verifica tecnica del 9 dicembre](cases/verifica-tecnica-9-dicembre.md) raccoglie una seconda sequenza di test, con controlli incrociati tra Security, Task Scheduler e Sysmon.
+La [verifica tecnica del 9 dicembre](cases/verifica-tecnica-9-dicembre.md) raccoglie un’ulteriore sequenza di controlli tra Security, Task Scheduler e Sysmon. Le [schermate iniziali degli avvisi](evidence/README.md) e le altre prove sono organizzate nelle pagine dei casi.
 
-Le schermate iniziali degli avvisi sono raccolte in [evidence/README.md](evidence/README.md); le altre sono inserite nelle pagine dei rispettivi casi.
+## Ricerche SPL
 
-## Avvisi pianificati
-in Splunk ho configurato un avviso per Security 4732, relativo alle aggiunte ai gruppi locali, e uno per Security 4698, relativo alla creazione di attività pianificate. Al momento del test erano pianificati ogni cinque minuti con una finestra di ricerca di sette giorni. Per questo gli orari di esecuzione degli avvisi possono essere successivi agli eventi riportati nei risultati. Ridurre la finestra e gestire i duplicati sono possibili miglioramenti.
+Nel repository ho documentato ricerche per Security 4732, Security 4698, correlazione tramite Logon ID e Task Scheduler 200/201. Le prove Sysmon 1 sono riportate nei casi in cui ho correlato la creazione di processo con l’attività pianificata.
 
-## Architettura del laboratorio
-Il laboratorio usa due macchine: un Windows Server, host WIN-50KTQU2DAV7, che genera gli eventi, e un Ubuntu Server che ospita Splunk Enterprise e li riceve per l’analisi. In Splunk, gli eventi Security e Task Scheduler sono nell’indice soc_windows; gli eventi Sysmon sono nell’indice main. Le ricerche SPL e i casi documentati mostrano come ho correlato queste fonti durante il triage.
+## Limiti del laboratorio
 
-## Nota sul laboratorio
-
-I ticket LAB-CHG-A e LAB-CHG-D sono simulazioni documentate nel portfolio, non richieste provenienti da un sistema aziendale. L’escalation del Caso B è un esempio scritto per il Tier 2 e non è stata inviata a un sistema reale.
-
+I ticket LAB-CHG-A e LAB-CHG-D sono simulazioni, non richieste provenienti da un sistema aziendale. L’escalation del Caso B è un esempio scritto per il portfolio e non è stata inviata a un sistema reale. Il controllo dei duplicati e i conteggi descritti sopra si riferiscono alla finestra di ricerca usata durante la verifica.
