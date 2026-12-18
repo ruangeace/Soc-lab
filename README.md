@@ -23,8 +23,9 @@ La ricerca ha estratto gli ID evento e gli ID record da tutti e quattro i gruppi
 
 ## Avvisi pianificati
 
-Ho configurato due avvisi pianificati: uno per Security 4732, relativo alle aggiunte ai gruppi locali, e uno per Security 4698, relativo alla creazione di attività pianificate. Al momento del test erano eseguiti ogni cinque minuti con una finestra di ricerca di sette giorni. Per questo gli orari di esecuzione degli avvisi possono essere successivi agli eventi riportati nei risultati. Ridurre la finestra e gestire i duplicati sono miglioramenti da valutare.
+Ho configurato due avvisi pianificati: uno per Security 4732, relativo alle aggiunte ai gruppi locali, e uno per Security 4698, relativo alla creazione di attività pianificate. Ho verificato che entrambi usino una pianificazione cron ogni cinque minuti (`*/5 * * * *`) e una finestra di ricerca di sette giorni. Si attivano quando il numero dei risultati è maggiore di zero e sono impostati per attivarsi per ogni risultato. L’azione configurata aggiunge l’attivazione alla pagina «Allarmi attivati» con severità Media; l’opzione «Limitazione» è disattivata.
 
+Con la finestra di sette giorni, un evento già visto può ricomparire nelle esecuzioni successive. Questo spiega perché, dopo l’avvio della macchina virtuale, gli alert hanno mostrato eventi più vecchi dell’ora di esecuzione. Come miglioramento, valuterei un intervallo di ricerca più vicino alla frequenza dell’alert e una gestione delle riattivazioni, dopo averne verificato l’effetto sui test.
 ## Casi
 
 - **Caso A:** test autorizzato in laboratorio per l’aggiunta di `soc-lab-member` a `Administrators`; Security 4732 e verifica dell’avviso.
